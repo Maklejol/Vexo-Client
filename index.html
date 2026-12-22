@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vexo Client</title>
+<meta name="description" content="Launcher Minecrafta z własnym modem, modami FPS i kopiami światów. Wersje 1.21–1.21.11, Windows.">
+<meta property="og:title" content="Vexo Client">
+<meta property="og:description" content="Launcher Minecrafta z własnym modem, modami FPS i kopiami światów.">
+<link rel="icon" href="logo.svg">
+<style>
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400.woff2); }
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-ext-400.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-600.woff2); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-ext-600.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
+@font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(fonts/inter-latin-800.woff2); }
+@font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(fonts/inter-latin-ext-800.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
+:root { --bg: #0d0a14; --card: #1c1828; --line: #372f4b; --text: #f5f2ff; --muted: #b3adc6; --accent: #a78bfa; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font: 17px/1.6 Inter, "Segoe UI", sans-serif; }
+a { color: #c4b1fc; }
+:focus-visible { outline: 3px solid #c4b1fc; outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.top { position: relative; isolation: isolate; padding: 26px 0 0; }
+.top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 90px; background: linear-gradient(to top, var(--bg), #0d0a14a6 45%, #0d0a1470), url(scene.jpg) 60% 35% / cover; }
+.name { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
+h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; max-width: 13ch; margin: clamp(56px, 10vw, 110px) 0 20px; text-wrap: balance; }
+.lead { max-width: 50ch; font-size: 19px; color: #dcd6ec; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 32px 0 56px; }
+.button { display: inline-block; background: var(--accent); color: #120f1b; font-weight: 800; font-size: 19px; padding: 16px 30px; border-radius: 15px; text-decoration: none; }
+.button:hover { background: #bba5fb; }
+.button[aria-disabled] { background: #3a3450; color: #d5cfe6; }
+#about { color: #dcd6ec; font-size: 15px; }
+.shot { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid #ffffff1c; box-shadow: 0 30px 80px #000000a6; }
+section { padding: 84px 0 0; }
+h2 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -.03em; line-height: 1.15; font-weight: 800; margin-bottom: 26px; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px 44px; }
+dt { font-weight: 600; font-size: 18px; } dd { margin: 4px 0 0; color: var(--muted); }
+.game { display: grid; grid-template-columns: 5fr 7fr; gap: 44px; align-items: center; }
+.game p { color: var(--muted); max-width: 44ch; } .game p + p { margin-top: 14px; } .game h2 { margin-bottom: 16px; }
+.release { border-top: 1px solid var(--line); padding: 24px 0; display: grid; grid-template-columns: 170px 1fr; gap: 24px; }
+.release > div:first-child b { font-size: 22px; font-weight: 800; display: block; } .release time { color: var(--muted); font-size: 15px; }
+.release ul, ol { padding-left: 22px; } .release li, ol li { margin: 5px 0; } .release b { font-weight: 600; } .release p { overflow-wrap: anywhere; }
+ol { max-width: 66ch; } ol li::marker { color: var(--accent); font-weight: 600; }
+.note { margin-top: 18px; max-width: 66ch; color: var(--muted); }
+code { background: var(--card); padding: 2px 7px; border-radius: 6px; font-size: .92em; }
+footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) { .game, .release { grid-template-columns: 1fr; gap: 14px; } .game { gap: 30px; } section { padding-top: 64px; } .button { width: 100%; text-align: center; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="name"><img src="logo.svg" alt="" width="36" height="36">Vexo Client</div>
+    <h1>Minecraft gotowy do grania</h1>
+    <p class="lead">Launcher z własnym modem, modami FPS i kopiami światów. Wybierasz wersję od 1.21 do 1.21.11 i klikasz „Graj”.</p>
+    <div class="get"><a class="button" id="download" aria-disabled="true">Sprawdzam wersję…</a><span id="about" role="status"></span></div>
+    <img class="shot" src="launcher.jpg" width="1475" height="927" alt="Okno launchera Vexo z wybraną wersją gry i przyciskiem Graj">
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Co masz w środku</h2>
+    <dl>
+      <div><dt>Mody FPS od razu</dt><dd>Sodium, Lithium i kilka innych. Launcher sam pobiera wersje, które do siebie pasują.</dd></div>
+      <div><dt>Mody, tekstury i shadery z Modrinth</dt><dd>Szukasz i instalujesz w launcherze, razem z wymaganymi bibliotekami.</dd></div>
+      <div><dt>Kopie światów</dt><dd>Robią się same przed grą. Przywrócony świat pojawia się obok obecnego.</dd></div>
+      <div><dt>Osobne profile</dt><dd>Każdy ma własne mody, światy i ustawienia. Możesz przenieść swoje z innych launcherów.</dd></div>
+      <div><dt>Podpowiedź po crashu</dt><dd>Launcher pisze, co najpewniej zawiodło, i pozwala wyłączyć podejrzany mod.</dd></div>
+      <div><dt>Status na Discordzie</dt><dd>Nick, wersja i serwer, na którym grasz. IP możesz ukryć w ustawieniach.</dd></div>
+    </dl>
+  </section>
+  <section class="game">
+    <div><h2>Vexo w grze</h2>
+      <p>Prawy Shift otwiera menu. Włączasz, co chcesz widzieć, i układasz HUD myszką: koordynaty, efekty, wytrzymałość zbroi, klawisze i kompas z punktami.</p>
+      <p>Najnowsze menu działa na 1.21.11. Na starszych wersjach jest wcześniejsza odsłona moda.</p></div>
+    <img class="shot" src="menu.jpg" width="1200" height="675" loading="lazy" alt="Menu Vexo w grze z listą modułów i wyborem koloru">
+  </section>
+  <section id="news" hidden><h2>Co nowego</h2><div id="releases"></div></section>
+  <section>
+    <h2>Instalacja</h2>
+    <ol>
+      <li>Pobierz <code>Vexo-Client.zip</code> przyciskiem na górze.</li>
+      <li>Kliknij plik prawym przyciskiem i wybierz „Wyodrębnij wszystkie”.</li>
+      <li>W rozpakowanym folderze uruchom <code>Vexo Client.exe</code>.</li>
+    </ol>
+    <p class="note">Program nie ma płatnego podpisu cyfrowego, więc Windows może pokazać niebieskie okno z ostrzeżeniem. Pobieraj go tylko z tej strony. O kolejnych wersjach launcher powie sam.</p>
+  </section>
+</main>
+<footer><div class="wrap">Vexo Client to nieoficjalny projekt fanowski. Nie jest zatwierdzony przez Mojang ani Microsoft i nie jest z nimi powiązany. Minecraft jest znakiem towarowym Mojang Synergies AB.</div></footer>
+<script>
+// Everything about versions comes from the releases on GitHub. On <name>.github.io the repository is known from the address.
+const REPO = '' || (location.hostname.endsWith('.github.io') ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1] || location.hostname}` : '');
+const $ = s => document.querySelector(s), FILE = 'Vexo-Client.zip';
+const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });
+const day = d => new Date(d).toLocaleDateString('pl', { day: 'numeric', month: 'long', year: 'numeric' });
+
+function notes(text) {
+  const box = document.createElement('div');
+  for (const raw of (text || '').split(/\r?\n/)) {
+    const line = raw.replace(/\*\*|`/g, '').trim(), item = /^[-*+] +(.*)/.exec(line);
+    if (!line) continue;
+    if (item) {
+      if (box.lastChild?.tagName !== 'UL') box.append(document.createElement('ul'));
+      box.lastChild.append(make('li', item[1]));
+    } else box.append(/^#+ /.test(line) ? make('b', line.replace(/^#+ /, '')) : make('p', line));
+  }
+  return box;
+}
+function button(text, href) {
+  const b = $('#download');
+  b.textContent = text;
+  if (href) { b.href = href; b.removeAttribute('aria-disabled'); } else { b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); }
+}
+(async () => {
+  if (!REPO) return button('Wkrótce');
+  let all;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`);
+    if (!r.ok) throw new Error(r.status);
+    all = (await r.json()).filter(x => !x.draft && !x.prerelease);
+  } catch { // GitHub limits how often one address may ask; the file itself is still there
+    button('Pobierz dla Windows', `https://github.com/${REPO}/releases/latest/download/${FILE}`);
+    return;
+  }
+  const now = all.find(x => x.assets.some(a => a.name === FILE)), file = now?.assets.find(a => a.name === FILE);
+  if (!file) { button('Wkrótce'); $('#about').textContent = 'Pierwsza wersja jest w przygotowaniu.'; return; }
+  button('Pobierz dla Windows', file.browser_download_url);
+  $('#about').textContent = `Wersja ${now.tag_name.replace(/^v/, '')} z ${day(now.published_at)}, ${Math.round(file.size / 1048576)} MB`;
+  $('#releases').append(...all.slice(0, 5).map(x => {
+    const row = document.createElement('div'), head = document.createElement('div'), t = make('time', day(x.published_at));
+    row.className = 'release';
+    t.dateTime = x.published_at;
+    head.append(make('b', x.tag_name.replace(/^v/, '')), t);
+    row.append(head, notes(x.body));
+    return row;
+  }));
+  $('#news').hidden = false;
+})();
+</script>
+</body>
+</html>
