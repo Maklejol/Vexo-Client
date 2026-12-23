@@ -73,9 +73,9 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 44
   </section>
   <section class="game">
     <div><h2>Vexo w grze</h2>
-      <p>Prawy Shift otwiera menu. Włączasz, co chcesz widzieć, i układasz HUD myszką: koordynaty, efekty, wytrzymałość zbroi, klawisze i kompas z punktami.</p>
-      <p>Najnowsze menu działa na 1.21.11. Na starszych wersjach jest wcześniejsza odsłona moda.</p></div>
-    <img class="shot" src="menu.jpg" width="1200" height="675" loading="lazy" alt="Menu Vexo w grze z listą modułów i wyborem koloru">
+      <p>Prawy Shift otwiera menu z modułami, układaniem HUD i kosmetykami. Do wyboru animowane peleryny, czapka Mikołaja, liczby obrażeń, klimat obrazu i więcej.</p>
+      <p>Menu, efekty i kosmetyki działają na każdej wersji od 1.21 do 1.21.11.</p></div>
+    <img class="shot" src="menu.jpg" width="1200" height="675" loading="lazy" alt="Menu Vexo w grze: strony po lewej, powitanie i szybkie przełączniki">
   </section>
   <section id="news" hidden><h2>Co nowego</h2><div id="releases"></div></section>
   <section>
@@ -90,8 +90,8 @@ footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 44
 </main>
 <footer><div class="wrap">Vexo Client to nieoficjalny projekt fanowski. Nie jest zatwierdzony przez Mojang ani Microsoft i nie jest z nimi powiązany. Minecraft jest znakiem towarowym Mojang Synergies AB.</div></footer>
 <script>
-// Everything about versions comes from the releases on GitHub. On <name>.github.io the repository is known from the address.
-const REPO = '' || (location.hostname.endsWith('.github.io') ? `${location.hostname.split('.')[0]}/${location.pathname.split('/')[1] || location.hostname}` : '');
+// Everything about versions comes from the releases on GitHub.
+const REPO = 'Maklejol/Vexo-Client';
 const $ = s => document.querySelector(s), FILE = 'Vexo-Client.zip';
 const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });
 const day = d => new Date(d).toLocaleDateString('pl', { day: 'numeric', month: 'long', year: 'numeric' });
