@@ -1,101 +1,297 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vexo Client</title>
-<meta name="description" content="Launcher Minecrafta z własnym modem, modami FPS i kopiami światów. Wersje 1.21–1.21.11, Windows.">
+<meta name="description" content="Minecraft launcher with its own mod, FPS mods, animated capes and world backups. Versions 1.21 to 1.21.11, Windows.">
 <meta property="og:title" content="Vexo Client">
-<meta property="og:description" content="Launcher Minecrafta z własnym modem, modami FPS i kopiami światów.">
+<meta property="og:description" content="Minecraft launcher with its own mod, FPS mods, animated capes and world backups.">
+<meta property="og:image" content="https://maklejol.github.io/Vexo-Client/scene.jpg">
+<meta name="theme-color" content="#2b1540">
 <link rel="icon" href="logo.svg">
 <style>
-@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400.woff2); }
-@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-ext-400.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
-@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-600.woff2); }
-@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-ext-600.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
-@font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(fonts/inter-latin-800.woff2); }
-@font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(fonts/inter-latin-ext-800.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
-:root { --bg: #0d0a14; --card: #1c1828; --line: #372f4b; --text: #f5f2ff; --muted: #b3adc6; --accent: #a78bfa; color-scheme: dark; }
-* { box-sizing: border-box; margin: 0; }
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(inter-latin-400.woff2); }
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(inter-latin-ext-400.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(inter-latin-600.woff2); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(inter-latin-ext-600.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
+@font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(inter-latin-800.woff2); }
+@font-face { font-family: Inter; font-weight: 800; font-display: swap; src: url(inter-latin-ext-800.woff2); unicode-range: U+100-2FF, U+1E00-1EFF; }
+/* every colour is taken from the evening in scene.jpg */
+:root { --plum: #21102f; --deep: #180a24; --pink: #f6a5d8; --ink: #2a1038; --text: #fdf2ff; --soft: #d9c3e6; --sun: #ffc59a; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--text); font: 17px/1.6 Inter, "Segoe UI", sans-serif; }
-a { color: #c4b1fc; }
-:focus-visible { outline: 3px solid #c4b1fc; outline-offset: 3px; border-radius: 6px; }
-.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
-.top { position: relative; isolation: isolate; padding: 26px 0 0; }
-.top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 90px; background: linear-gradient(to top, var(--bg), #0d0a14a6 45%, #0d0a1470), url(scene.jpg) 60% 35% / cover; }
-.name { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 21px; letter-spacing: -.02em; }
-h1 { font-size: clamp(38px, 7vw, 68px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; max-width: 13ch; margin: clamp(56px, 10vw, 110px) 0 20px; text-wrap: balance; }
-.lead { max-width: 50ch; font-size: 19px; color: #dcd6ec; }
-.get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 32px 0 56px; }
-.button { display: inline-block; background: var(--accent); color: #120f1b; font-weight: 800; font-size: 19px; padding: 16px 30px; border-radius: 15px; text-decoration: none; }
-.button:hover { background: #bba5fb; }
-.button[aria-disabled] { background: #3a3450; color: #d5cfe6; }
-#about { color: #dcd6ec; font-size: 15px; }
-.shot { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid #ffffff1c; box-shadow: 0 30px 80px #000000a6; }
-section { padding: 84px 0 0; }
-h2 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -.03em; line-height: 1.15; font-weight: 800; margin-bottom: 26px; }
-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px 44px; }
-dt { font-weight: 600; font-size: 18px; } dd { margin: 4px 0 0; color: var(--muted); }
-.game { display: grid; grid-template-columns: 5fr 7fr; gap: 44px; align-items: center; }
-.game p { color: var(--muted); max-width: 44ch; } .game p + p { margin-top: 14px; } .game h2 { margin-bottom: 16px; }
-.release { border-top: 1px solid var(--line); padding: 24px 0; display: grid; grid-template-columns: 170px 1fr; gap: 24px; }
-.release > div:first-child b { font-size: 22px; font-weight: 800; display: block; } .release time { color: var(--muted); font-size: 15px; }
-.release ul, ol { padding-left: 22px; } .release li, ol li { margin: 5px 0; } .release b { font-weight: 600; } .release p { overflow-wrap: anywhere; }
-ol { max-width: 66ch; } ol li::marker { color: var(--accent); font-weight: 600; }
-.note { margin-top: 18px; max-width: 66ch; color: var(--muted); }
-code { background: var(--card); padding: 2px 7px; border-radius: 6px; font-size: .92em; }
-footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14px; }
-@media (max-width: 760px) { .game, .release { grid-template-columns: 1fr; gap: 14px; } .game { gap: 30px; } section { padding-top: 64px; } .button { width: 100%; text-align: center; } }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { background: var(--plum); color: var(--text); font: 17px/1.6 Inter, "Segoe UI", sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.band { padding: clamp(64px, 8vw, 120px) max(5vw, 20px); }
+.in { max-width: 1240px; margin-inline: auto; }
+h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(42px, 6.4vw, 84px); }
+h2 { font-size: clamp(32px, 4.4vw, 54px); }
+h3 { font-size: 20px; font-weight: 800; letter-spacing: -.015em; line-height: 1.25; }
+
+/* the evening, and a cape in the wind */
+.hero { position: relative; min-height: min(100svh, 980px); display: flex; flex-direction: column; background: linear-gradient(to top, var(--plum), #21102f00 26%), linear-gradient(100deg, #21102fd9, #21102f66 42%, #21102f00 66%), url(scene.jpg) 68% 40% / cover; padding: 0 max(5vw, 20px); }
+nav { display: flex; align-items: center; gap: 28px; padding: 22px 0; width: 100%; }
+nav .name { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; margin-right: auto; }
+nav > a { text-decoration: none; font-weight: 600; font-size: 16px; padding: 10px 0; }
+nav > a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.lang { display: flex; background: #21102fb8; border-radius: 12px; padding: 4px; }
+.lang button { min-width: 44px; height: 38px; border-radius: 9px; font-weight: 600; font-size: 15px; }
+.lang [aria-pressed=true] { background: var(--text); color: var(--ink); }
+.first { flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; width: 100%; padding: 12px 0 56px; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); max-width: 44ch; margin: 24px 0 34px; }
+.button { display: inline-flex; align-items: center; min-height: 62px; padding: 0 34px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 20px; border-radius: 16px; text-decoration: none; transition: transform .15s; }
+.button:hover { background: #ffd6b8; transform: translateY(-2px); }
+.button[aria-disabled] { background: #6b4b7a; color: var(--text); transform: none; }
+#about { display: block; margin-top: 16px; font-size: 15px; min-height: 1.6em; }
+.wardrobe { display: grid; justify-items: center; gap: 14px; }
+#cape { width: min(100%, 400px); height: auto; aspect-ratio: 60 / 76; }
+#capeName { font-weight: 800; font-size: 20px; letter-spacing: -.015em; }
+#capes { display: grid; grid-template-columns: repeat(12, 34px); gap: 8px; justify-content: center; }
+#capes button { padding: 0; border-radius: 6px; line-height: 0; transition: transform .15s; }
+#capes button:hover { transform: translateY(-5px); }
+#capes [aria-pressed=true] { outline: 3px solid var(--text); outline-offset: 3px; }
+#capes canvas { width: 34px; height: 54px; image-rendering: pixelated; border-radius: 4px; }
+
+/* the launcher */
+.show { padding-top: clamp(32px, 4vw, 56px); }
+.show .in > img { width: 100%; border-radius: 20px; box-shadow: 0 40px 90px #0c0315b3; }
+.head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 60px; align-items: end; margin-bottom: 44px; }
+.head p { color: var(--soft); max-width: 52ch; }
+.does { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; margin-top: 60px; }
+.does p { color: var(--soft); margin-top: 6px; }
+
+/* what is worn in the game */
+.worn { background: var(--pink); color: var(--ink); }
+.worn .head p { color: #4d2560; }
+.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.people img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+.people figcaption { font-weight: 600; margin-top: 10px; }
+.menu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; margin-top: 72px; }
+.menu img { border-radius: 16px; box-shadow: 0 26px 60px #5b1f5e66; }
+.menu ul { list-style: none; padding: 0; margin-top: 20px; }
+.menu li { padding: 13px 0; border-top: 2px solid #2a103826; }
+.menu kbd { font: inherit; font-weight: 800; background: var(--ink); color: var(--text); border-radius: 7px; padding: 3px 10px; white-space: nowrap; }
+
+/* Discord */
+.friends { background: var(--deep); }
+.friends .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 60px; align-items: center; }
+.friends p { color: var(--soft); margin-top: 18px; max-width: 50ch; }
+.status { background: #35214a; border-radius: 20px; padding: 24px; box-shadow: 0 30px 70px #00000080; }
+.status small { display: block; font-size: 14px; font-weight: 600; color: var(--soft); margin-bottom: 14px; }
+.status > div { display: flex; gap: 16px; align-items: center; }
+.status b { display: block; font-weight: 800; font-size: 18px; line-height: 1.3; }
+.status span { display: block; font-size: 15px; line-height: 1.45; }
+.status i { display: block; font-style: normal; font-weight: 600; text-align: center; background: #553a70; border-radius: 10px; padding: 10px; margin-top: 18px; }
+
+.release { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 12px 48px; padding: 30px 0; border-top: 2px solid #ffffff1f; }
+.release:first-child { border: 0; }
+.release > div:first-child b { display: block; font-size: 32px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.release time { color: var(--soft); font-size: 15px; }
+.release ul { padding-left: 20px; } .release li { margin: 5px 0; } .release p { overflow-wrap: anywhere; } .release b { font-weight: 800; }
+#news h2 { margin-bottom: 20px; }
+.install { background: var(--sun); color: var(--ink); }
+.install ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin: 40px 0; }
+.install li p { margin-top: 6px; }
+.install .note { max-width: 70ch; padding-top: 24px; border-top: 2px solid #2a103833; }
+code { font-weight: 600; font-family: inherit; overflow-wrap: anywhere; }
+footer { background: var(--deep); color: var(--soft); font-size: 14px; padding: 36px max(5vw, 20px) 48px; }
+footer .in { display: flex; flex-wrap: wrap; gap: 14px 48px; justify-content: space-between; }
+footer p { max-width: 80ch; }
+
+@media (max-width: 900px) {
+  .first, .head, .menu, .friends .in { grid-template-columns: minmax(0, 1fr); }
+  .hero { min-height: 0; background: linear-gradient(to top, var(--plum), #21102f00 22%), linear-gradient(#21102fb3, #21102f33 60%), url(scene.jpg) 72% 40% / cover; }
+  .first { gap: 44px; padding-top: 32px; }
+  #cape { width: min(78%, 320px); }
+  #capes { grid-template-columns: repeat(6, 44px); gap: 12px; }
+  #capes canvas { width: 44px; height: 70px; }
+  .does, .install ol { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu { gap: 32px; margin-top: 52px; }
+  .friends .in { gap: 36px; }
+  .release { grid-template-columns: minmax(0, 1fr); }
+  nav > a { display: none; }
+}
+@media (max-width: 480px) { .button { width: 100%; justify-content: center; padding: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, #capes button { transition: none; } }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="name"><img src="logo.svg" alt="" width="36" height="36">Vexo Client</div>
-    <h1>Minecraft gotowy do grania</h1>
-    <p class="lead">Launcher z własnym modem, modami FPS i kopiami światów. Wybierasz wersję od 1.21 do 1.21.11 i klikasz „Graj”.</p>
-    <div class="get"><a class="button" id="download" aria-disabled="true">Sprawdzam wersję…</a><span id="about" role="status"></span></div>
-    <img class="shot" src="launcher.jpg" width="1475" height="927" alt="Okno launchera Vexo z wybraną wersją gry i przyciskiem Graj">
+<header class="hero">
+  <nav class="in">
+    <div class="name"><img src="logo.svg" alt="" width="38" height="38">Vexo Client</div>
+    <a href="#launcher">Launcher</a>
+    <a href="#worn" data-pl="Kosmetyki">Cosmetics</a>
+    <a href="#install" data-pl="Instalacja">Install</a>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-label="English">EN</button><button data-lang="pl" aria-label="Polski">PL</button></div>
+  </nav>
+  <div class="first in">
+    <div>
+      <h1 data-pl="Wybierz wersję. Kliknij Graj.">Pick a version. Press Play.</h1>
+      <p class="lead" data-pl="Launcher Minecrafta z modami FPS, animowanymi pelerynami i kopiami światów. Działa z każdą wersją od 1.21 do 1.21.11.">A Minecraft launcher with FPS mods, animated capes and world backups. Works with every version from 1.21 to 1.21.11.</p>
+      <a class="button" id="download" aria-disabled="true" data-pl="Sprawdzam wersję…">Checking version…</a>
+      <span id="about" role="status"></span>
+    </div>
+    <div class="wardrobe">
+      <canvas id="cape" width="480" height="608" aria-hidden="true"></canvas>
+      <div id="capeName" aria-live="polite"></div>
+      <div id="capes" role="group" aria-label="Capes"></div>
+    </div>
   </div>
 </header>
-<main class="wrap">
-  <section>
-    <h2>Co masz w środku</h2>
-    <dl>
-      <div><dt>Mody FPS od razu</dt><dd>Sodium, Lithium i kilka innych. Launcher sam pobiera wersje, które do siebie pasują.</dd></div>
-      <div><dt>Mody, tekstury i shadery z Modrinth</dt><dd>Szukasz i instalujesz w launcherze, razem z wymaganymi bibliotekami.</dd></div>
-      <div><dt>Kopie światów</dt><dd>Robią się same przed grą. Przywrócony świat pojawia się obok obecnego.</dd></div>
-      <div><dt>Osobne profile</dt><dd>Każdy ma własne mody, światy i ustawienia. Możesz przenieść swoje z innych launcherów.</dd></div>
-      <div><dt>Podpowiedź po crashu</dt><dd>Launcher pisze, co najpewniej zawiodło, i pozwala wyłączyć podejrzany mod.</dd></div>
-      <div><dt>Status na Discordzie</dt><dd>Nick, wersja i serwer, na którym grasz. IP możesz ukryć w ustawieniach.</dd></div>
-    </dl>
-  </section>
-  <section class="game">
-    <div><h2>Vexo w grze</h2>
-      <p>Prawy Shift otwiera menu z modułami, układaniem HUD i kosmetykami. Do wyboru animowane peleryny, czapka Mikołaja, liczby obrażeń, klimat obrazu i więcej.</p>
-      <p>Menu, efekty i kosmetyki działają na każdej wersji od 1.21 do 1.21.11.</p></div>
-    <img class="shot" src="menu.jpg" width="1200" height="675" loading="lazy" alt="Menu Vexo w grze: strony po lewej, powitanie i szybkie przełączniki">
-  </section>
-  <section id="news" hidden><h2>Co nowego</h2><div id="releases"></div></section>
-  <section>
-    <h2>Instalacja</h2>
-    <ol>
-      <li>Pobierz <code>Vexo-Client.zip</code> przyciskiem na górze.</li>
-      <li>Kliknij plik prawym przyciskiem i wybierz „Wyodrębnij wszystkie”.</li>
-      <li>W rozpakowanym folderze uruchom <code>Vexo Client.exe</code>.</li>
-    </ol>
-    <p class="note">Program nie ma płatnego podpisu cyfrowego, więc Windows może pokazać niebieskie okno z ostrzeżeniem. Pobieraj go tylko z tej strony. O kolejnych wersjach launcher powie sam.</p>
-  </section>
-</main>
-<footer><div class="wrap">Vexo Client to nieoficjalny projekt fanowski. Nie jest zatwierdzony przez Mojang ani Microsoft i nie jest z nimi powiązany. Minecraft jest znakiem towarowym Mojang Synergies AB.</div></footer>
-<script>
-// Everything about versions comes from the releases on GitHub.
-const REPO = 'Maklejol/Vexo-Client';
-const $ = s => document.querySelector(s), FILE = 'Vexo-Client.zip';
-const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });
-const day = d => new Date(d).toLocaleDateString('pl', { day: 'numeric', month: 'long', year: 'numeric' });
+<main>
+  <section class="band show" id="launcher"><div class="in">
+    <div class="head">
+      <h2 data-pl="Wszystko ustawia się samo">It sets everything up for you</h2>
+      <p data-pl="Launcher pobiera grę, Javę, Fabric i mody, które do siebie pasują. Ty wybierasz wersję.">The launcher downloads the game, Java, Fabric and mods that work together. You choose the version.</p>
+    </div>
+    <img src="launcher-en.jpg" data-src-pl="launcher-pl.jpg" width="1475" height="925" alt="Vexo launcher window with the chosen game version and the Play button">
+    <div class="does">
+      <div><h3 data-pl="Mody FPS od razu">FPS mods from the start</h3><p data-pl="Sodium, Lithium i pięć innych. Każdy wyłączysz jednym kliknięciem.">Sodium, Lithium and five more. Turn any of them off with one click.</p></div>
+      <div><h3 data-pl="Modrinth w środku">Modrinth built in</h3><p data-pl="Szukasz modów, tekstur i shaderów, a launcher dokłada wymagane biblioteki.">Search mods, textures and shaders. Required libraries are added for you.</p></div>
+      <div><h3 data-pl="Kopie światów">World backups</h3><p data-pl="Robią się same przed grą. Przywrócony świat pojawia się obok obecnego.">Made by themselves before you play. A restored world appears next to the current one.</p></div>
+      <div><h3 data-pl="Osobne profile">Separate profiles</h3><p data-pl="Każdy ma własne mody, światy i ustawienia. Swoje przeniesiesz z innych launcherów.">Each has its own mods, worlds and settings. Bring yours over from other launchers.</p></div>
+      <div><h3 data-pl="Podpowiedź po crashu">Help after a crash</h3><p data-pl="Launcher pisze, co najpewniej zawiodło, i pozwala wyłączyć podejrzany mod.">The launcher says what most likely failed and lets you turn off the suspected mod.</p></div>
+      <div><h3 data-pl="Po polsku i angielsku">English and Polish</h3><p data-pl="Język launchera zmienisz w ustawieniach. Mod w grze używa języka gry.">Change the launcher language in Settings. The mod follows the language of the game.</p></div>
+    </div>
+  </div></section>
 
+  <section class="band worn" id="worn"><div class="in">
+    <div class="head">
+      <h2 data-pl="12 peleryn, 6 nakryć głowy, 4 pary skrzydeł">12 capes, 6 things for your head, 4 pairs of wings</h2>
+      <p data-pl="Peleryny i skrzydła się ruszają. Kosmetyki widzisz na sobie w F5, inni gracze ich nie widzą.">Capes and wings move. You see cosmetics on yourself in F5, other players do not see them.</p>
+    </div>
+    <div class="people">
+      <figure><img src="wings-angel.jpg" loading="lazy" width="600" height="611" alt="Player with a crown and white wings"><figcaption data-pl="Korona i skrzydła anioła">Crown and angel wings</figcaption></figure>
+      <figure><img src="wings-dragon.jpg" loading="lazy" width="600" height="611" alt="Player with a halo and red dragon wings"><figcaption data-pl="Aureola i skrzydła smoka">Halo and dragon wings</figcaption></figure>
+      <figure><img src="wings-butterfly.jpg" loading="lazy" width="600" height="611" alt="Player with horns and butterfly wings"><figcaption data-pl="Rogi i skrzydła motyla">Horns and butterfly wings</figcaption></figure>
+      <figure><img src="cape-crystal.jpg" loading="lazy" width="600" height="611" alt="Player with a top hat and a crystal cape"><figcaption data-pl="Cylinder i peleryna Kryształ">Top hat and Crystal cape</figcaption></figure>
+    </div>
+    <div class="menu">
+      <img src="menu.jpg" loading="lazy" width="1200" height="675" alt="Vexo menu in the game with cosmetics to choose from">
+      <div>
+        <h2 data-pl="Menu pod jednym klawiszem">A menu under one key</h2>
+        <ul>
+          <li><kbd data-pl="Prawy Shift">Right Shift</kbd> <span data-pl="otwiera moduły, układanie HUD i kosmetyki">opens modules, HUD layout and cosmetics</span></li>
+          <li data-pl="Zmniejszysz wielkie napisy z /title">Shrink the huge texts from /title</li>
+          <li data-pl="Tło za ekwipunkiem jest przezroczyste">The background behind your inventory is clear</li>
+          <li data-pl="Liczby obrażeń, kolor trafienia i klimat obrazu">Damage numbers, hit color and picture mood</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band friends"><div class="in">
+    <div>
+      <h2 data-pl="Znajomi widzą, że grasz w Vexo">Friends see that you play Vexo</h2>
+      <p data-pl="Na Discordzie pokazuje się Twój nick, wersja i serwer. Adres serwera albo cały status wyłączysz w ustawieniach.">Discord shows your nickname, version and server. Turn off the server address or the whole status in Settings.</p>
+    </div>
+    <div class="status">
+      <small data-pl="Przykładowy status">Example status</small>
+      <div><img src="logo.svg" alt="" width="76" height="76"><div><b>Vexo Client</b><span>Nick: Player · Vexo 1.21.11</span><span data-pl="Tryb jednoosobowy">Singleplayer</span></div></div>
+      <i data-pl="Pobierz Vexo Client">Get Vexo Client</i>
+    </div>
+  </div></section>
+
+  <section class="band" id="news" hidden><div class="in"><h2 data-pl="Co nowego">What’s new</h2><div id="releases"></div></div></section>
+
+  <section class="band install" id="install"><div class="in">
+    <h2 data-pl="Instalacja w trzech krokach">Install in three steps</h2>
+    <ol>
+      <li><h3 data-pl="Pobierz">Download</h3><p data-pl="Kliknij przycisk na górze strony.">Press the button at the top of the page.</p></li>
+      <li data-exe><h3 data-pl="Zainstaluj">Install</h3><p data-pl="Otwórz Vexo-Client-Setup.exe i kliknij „Zainstaluj”. Nie trzeba uprawnień administratora.">Open Vexo-Client-Setup.exe and press “Install”. No administrator rights needed.</p></li>
+      <li data-exe><h3 data-pl="Graj">Play</h3><p data-pl="Uruchom Vexo ze skrótu na pulpicie. Kolejne wersje launcher zainstaluje sam.">Start Vexo from the shortcut on your desktop. The launcher installs newer versions by itself.</p></li>
+      <li data-zip hidden><h3 data-pl="Wypakuj">Extract</h3><p data-pl="Kliknij plik prawym przyciskiem i wybierz „Wyodrębnij wszystkie”.">Right-click the file and choose “Extract All”.</p></li>
+      <li data-zip hidden><h3 data-pl="Uruchom">Start</h3><p data-pl="W rozpakowanym folderze otwórz Vexo Client.exe.">Open Vexo Client.exe in the extracted folder.</p></li>
+    </ol>
+    <p class="note" data-pl="Program nie ma płatnego podpisu cyfrowego, więc Windows może pokazać niebieskie okno z ostrzeżeniem. Kliknij wtedy „Więcej informacji”, a potem „Uruchom mimo to”. Pobieraj Vexo tylko z tej strony.">The program has no paid digital signature, so Windows may show a blue warning window. Then choose “More info” and “Run anyway”. Only download Vexo from this page.</p>
+  </div></section>
+</main>
+<footer><div class="in">
+  <p data-pl="Vexo Client to nieoficjalny projekt fanowski. Nie jest zatwierdzony przez Mojang ani Microsoft i nie jest z nimi powiązany. Minecraft jest znakiem towarowym Mojang Synergies AB.">Vexo Client is an unofficial fan project. It is not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
+  <a href="https://github.com/Maklejol/Vexo-Client">GitHub</a>
+</div></footer>
+<script src="capes.js"></script>
+<script>
+const REPO = 'Maklejol/Vexo-Client', FILE = 'Vexo-Client-Setup.exe', ZIP = 'Vexo-Client.zip';
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });
+
+/* ---------- language ---------- */
+const stored = (() => { try { return localStorage.getItem('lang'); } catch { return null; } })();
+let lang = stored === 'pl' || stored === 'en' ? stored : /^pl\b/i.test(navigator.language) ? 'pl' : 'en';
+for (const e of $$('[data-pl]')) e.dataset.en = e.textContent;
+for (const e of $$('[data-src-pl]')) e.dataset.srcEn = e.getAttribute('src');
+const say = (en, pl) => lang === 'pl' ? pl : en;
+const day = d => new Date(d).toLocaleDateString(say('en-GB', 'pl'), { day: 'numeric', month: 'long', year: 'numeric' });
+function speak(to) {
+  lang = to;
+  document.documentElement.lang = lang;
+  for (const e of $$('[data-pl]')) e.textContent = e.dataset[lang];
+  for (const e of $$('[data-src-pl]')) e.src = say(e.dataset.srcEn, e.dataset.srcPl);
+  for (const b of $$('.lang button')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
+  nameCape();
+  showReleases();
+}
+for (const b of $$('.lang button')) b.onclick = () => { speak(b.dataset.lang); try { localStorage.setItem('lang', lang); } catch {} };
+
+/* ---------- capes ---------- */
+const NAMES = [['Aurora', 'Zorza'], ['Galaxy', 'Galaktyka'], ['Fire', 'Ogień'], ['Christmas', 'Święta'], ['Vexo', 'Vexo'], ['Neon', 'Neon'], ['Ocean', 'Ocean'], ['Matrix', 'Matrix'], ['Sakura', 'Wiśnia'], ['Storm', 'Burza'], ['Rainbow', 'Tęcza'], ['Crystal', 'Kryształ']];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const cloth = Object.assign(document.createElement('canvas'), { width: Capes.W, height: Capes.H });
+let chosen = 1;
+function paint(canvas, n, t, folds) {
+  const g = canvas.getContext('2d'), img = g.createImageData(Capes.W, Capes.H);
+  for (let y = 0, i = 0; y < Capes.H; y++) for (let x = 0; x < Capes.W; x++, i += 4) {
+    const c = Capes.color(n, x, y, t), light = folds ? 1 + .17 * Math.sin(x * .42 + y * .045 - t * 2.1) * Math.min(1, y / 22) : 1;
+    img.data[i] = (c >> 16 & 255) * light; img.data[i + 1] = (c >> 8 & 255) * light; img.data[i + 2] = (c & 255) * light; img.data[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+}
+function wave(t) {
+  paint(cloth, chosen, t, true);
+  const canvas = $('#cape'), g = canvas.getContext('2d'), s = 8, left = 80;
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  g.imageSmoothingEnabled = false;
+  for (let y = 0; y < Capes.H; y++) { // hangs from the top, and the wind takes the bottom
+    const far = (y / Capes.H) ** 1.5, dx = Math.sin(t * 1.7 - y * .075) * 26 * far + 14 * far, wide = 40 * s + Math.sin(t * 1.3 - y * .05) * 18 * far;
+    g.drawImage(cloth, 0, y, 40, 1, left + dx - (wide - 40 * s) / 2, 30 + y * s, wide, s + 1);
+  }
+  // the bar it hangs on, in pixels as big as those of the cape
+  g.fillStyle = '#3a1a22'; g.fillRect(left - 48, 14, 416, 24);
+  g.fillStyle = '#8d5a3c'; g.fillRect(left - 48, 14, 416, 16);
+  g.fillStyle = '#c98a5c'; g.fillRect(left - 48, 14, 416, 8);
+}
+function nameCape() { $('#capeName').textContent = NAMES[chosen][lang === 'pl' ? 1 : 0]; for (const [i, b] of [...$$('#capes button')].entries()) { b.setAttribute('aria-label', NAMES[i][lang === 'pl' ? 1 : 0]); b.setAttribute('aria-pressed', i === chosen); } }
+$('#capes').append(...NAMES.map((_, i) => {
+  const b = document.createElement('button'), c = Object.assign(document.createElement('canvas'), { width: Capes.W, height: Capes.H });
+  paint(c, i, 3);
+  b.append(c);
+  b.onclick = () => { chosen = i; nameCape(); wave(still.matches ? 3 : performance.now() / 1000); };
+  return b;
+}));
+let seen = true, last = 0, turn = 0;
+new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe($('.wardrobe'));
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!seen || still.matches || now - last < 32) return;
+  last = now;
+  wave(now / 1000);
+  const small = $$('#capes canvas'); // one of the small ones each time keeps the page light
+  paint(small[turn], turn, now / 1000);
+  turn = (turn + 1) % small.length;
+}
+wave(3);
+requestAnimationFrame(frame);
+
+/* ---------- versions, from the releases on GitHub ---------- */
+let releases = null, failed = false;
 function notes(text) {
   const box = document.createElement('div');
   for (const raw of (text || '').split(/\r?\n/)) {
@@ -113,30 +309,38 @@ function button(text, href) {
   b.textContent = text;
   if (href) { b.href = href; b.removeAttribute('aria-disabled'); } else { b.removeAttribute('href'); b.setAttribute('aria-disabled', 'true'); }
 }
-(async () => {
-  if (!REPO) return button('Wkrótce');
-  let all;
-  try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`);
-    if (!r.ok) throw new Error(r.status);
-    all = (await r.json()).filter(x => !x.draft && !x.prerelease);
-  } catch { // GitHub limits how often one address may ask; the file itself is still there
-    button('Pobierz dla Windows', `https://github.com/${REPO}/releases/latest/download/${FILE}`);
-    return;
-  }
-  const now = all.find(x => x.assets.some(a => a.name === FILE)), file = now?.assets.find(a => a.name === FILE);
-  if (!file) { button('Wkrótce'); $('#about').textContent = 'Pierwsza wersja jest w przygotowaniu.'; return; }
-  button('Pobierz dla Windows', file.browser_download_url);
-  $('#about').textContent = `Wersja ${now.tag_name.replace(/^v/, '')} z ${day(now.published_at)}, ${Math.round(file.size / 1048576)} MB`;
-  $('#releases').append(...all.slice(0, 5).map(x => {
-    const row = document.createElement('div'), head = document.createElement('div'), t = make('time', day(x.published_at));
+function showReleases() {
+  const get = say('Download for Windows', 'Pobierz dla Windows');
+  // GitHub limits how often one address may ask; the file itself is still there
+  if (failed) return button(get, `https://github.com/${REPO}/releases/latest/download/${FILE}`);
+  if (!releases) return;
+  // releases from before the installer only have the zip
+  const pick = x => x.assets.find(a => a.name === FILE) || x.assets.find(a => a.name === ZIP), now = releases.find(pick), file = now && pick(now);
+  if (!file) { button(say('Coming soon', 'Wkrótce')); return; }
+  const version = now.tag_name.replace(/^v/, ''), size = Math.round(file.size / 1048576);
+  button(get, file.browser_download_url);
+  const packed = file.name === ZIP;
+  for (const e of $$('#install [data-zip]')) e.hidden = !packed;
+  for (const e of $$('#install [data-exe]')) e.hidden = packed;
+  $('#about').textContent = say(`Version ${version}, ${day(now.published_at)}, ${size} MB`, `Wersja ${version} z ${day(now.published_at)}, ${size} MB`);
+  $('#releases').replaceChildren(...releases.slice(0, 5).map(x => {
+    const row = document.createElement('div'), head = document.createElement('div'), when = make('time', day(x.published_at));
     row.className = 'release';
-    t.dateTime = x.published_at;
-    head.append(make('b', x.tag_name.replace(/^v/, '')), t);
+    when.dateTime = x.published_at;
+    head.append(make('b', x.tag_name.replace(/^v/, '')), when);
     row.append(head, notes(x.body));
     return row;
   }));
   $('#news').hidden = false;
+}
+speak(lang);
+(async () => {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`);
+    if (!r.ok) throw new Error(r.status);
+    releases = (await r.json()).filter(x => !x.draft && !x.prerelease);
+  } catch { failed = true; }
+  showReleases();
 })();
 </script>
 </body>
