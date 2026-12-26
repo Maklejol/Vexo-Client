@@ -1,0 +1,37 @@
+Vexo Client, Vexo Mod and the Vexo Client website
+Copyright (c) 2026 Vexo. All rights reserved.
+
+You may download, install and use Vexo Client for free, for your own use.
+
+Without written permission from the author you may not:
+- copy the code, graphics or design into another project,
+- publish changed versions, or publish the program under another name,
+- upload the files somewhere else; link to the official website instead,
+- sell the program or any part of it.
+
+This does not limit rights that the law gives you and that cannot be taken away.
+The program is provided as it is, without any warranty.
+
+Parts made by others keep their own licenses: Electron, msmc and its dependencies,
+the Inter font (SIL Open Font License 1.1) and the Lucide icons (ISC). Mods downloaded
+by the launcher belong to their authors. Minecraft is a trademark of Mojang Synergies AB.
+
+----------------------------------------------------------------------------
+
+Vexo Client, Vexo Mod i strona Vexo Client
+Copyright (c) 2026 Vexo. Wszelkie prawa zastrzeżone.
+
+Możesz za darmo pobrać, zainstalować i używać Vexo Client na własny użytek.
+
+Bez pisemnej zgody autora nie wolno:
+- kopiować kodu, grafik ani wyglądu do innego projektu,
+- publikować zmienionych wersji ani wydawać programu pod inną nazwą,
+- wrzucać plików w inne miejsca; zamiast tego podaj link do oficjalnej strony,
+- sprzedawać programu ani żadnej jego części.
+
+Nie ogranicza to praw, które daje ustawa i których nie można wyłączyć.
+Program jest udostępniany taki, jaki jest, bez żadnej gwarancji.
+
+Części innych autorów mają własne licencje: Electron, msmc i jego zależności,
+czcionka Inter (SIL Open Font License 1.1) oraz ikony Lucide (ISC). Mody pobierane
+przez launcher należą do ich autorów. Minecraft jest znakiem towarowym Mojang Synergies AB.
